@@ -15,7 +15,7 @@ if st.button("Start Research 🚀"):
                 from crewai import Agent, Task, Crew, LLM
 
                 llm = LLM(
-                   model="gemini/gemini-3.8-flash",
+                   model="gemini/gemini-2.5-flash-lite",
                    api_key=st.secrets["GEMINI_API_KEY"],
                    api_base="https://generativelanguage.googleapis.com/v1beta/openai"
 
