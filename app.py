@@ -12,12 +12,11 @@ if st.button("Start Research 🚀"):
     else:
         with st.spinner("Agents are working... Researcher + Writer..."):
             try:
-                from crewai import Agent, Task, Crew
-                from langchain_google_genai import ChatGoogleGenerativeAI
+                from crewai import Agent, Task, Crew, LLM
 
-                llm = ChatGoogleGenerativeAI(
-                    model="gemini-1.5-flash",
-                    google_api_key=st.secrets["GEMINI_API_KEY"]
+                llm = LLM(
+                    model="gemini/gemini-1.5-flash",
+                    api_key=st.secrets["GEMINI_API_KEY"]
                 )
 
                 researcher = Agent(
