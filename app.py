@@ -2,15 +2,15 @@ import streamlit as st
 
 st.set_page_config(page_title="Autonomous AI Research Agent", page_icon="🤖")
 st.title("🤖 Autonomous AI Research Agent")
-st.caption("Ninna manam chesina CrewAI Agent - Ippudu App ayindi!")
+st.caption("Powered by CrewAI - Multi-Agent Research System")
 
-topic = st.text_input("Research Topic enti? Ex: Future of AI in India", "")
+topic = st.text_input("Research Topic? Ex: Future of AI in India", "")
 
-if st.button("Research Start Cheyyi 🚀"):
+if st.button("Start Research 🚀"):
     if not topic:
-        st.warning("Topic pettu ra mundu!")
+        st.warning("Please enter a topic first!")
     else:
-        with st.spinner("Agents pani chestunnaru... Researcher + Writer..."):
+        with st.spinner("Agents are working... Researcher + Writer..."):
             try:
                 from crewai import Agent, Task, Crew
                 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -22,25 +22,39 @@ if st.button("Research Start Cheyyi 🚀"):
 
                 researcher = Agent(
                     role="Senior Researcher",
-                    goal=f"{topic} meeda deep research cheyyi",
-                    backstory="Nuvvu expert researcher vi",
+                    goal=f"Do deep research on {topic}",
+                    backstory="You are an expert researcher",
                     llm=llm, verbose=True
                 )
+
                 writer = Agent(
                     role="Writer",
-                    goal=f"{topic} meeda clear report rayi",
-                    backstory="Nuvvu simple ga rayagalige writer vi",
+                    goal=f"Write a clear report on {topic}",
+                    backstory="You are an expert writer",
                     llm=llm, verbose=True
                 )
 
-                task1 = Task(description=f"{topic} gurinchi 10 points research cheyyi", expected_output="Detailed points", agent=researcher)
-                task2 = Task(description=f"Research ni chusi final report rayi, simple ga", expected_output="Final Report", agent=writer)
+                research_task = Task(
+                    description=f"Research {topic} in detail and collect key points, trends and facts.",
+                    expected_output="Detailed research notes with key points",
+                    agent=researcher
+                )
 
-                crew = Crew(agents=[researcher, writer], tasks=[task1, task2], verbose=True)
+                writing_task = Task(
+                    description=f"Write a well-structured report on {topic} using the research notes.",
+                    expected_output="A complete research report in markdown format",
+                    agent=writer
+                )
+
+                crew = Crew(
+                    agents=[researcher, writer],
+                    tasks=[research_task, writing_task],
+                    verbose=True
+                )
+
                 result = crew.kickoff()
+                st.success("Research Completed!")
+                st.markdown(result)
 
-                st.success("Research Complete!")
-                st.markdown("### 📋 Final Report")
-                st.write(result)
             except Exception as e:
                 st.error(f"Error: {e}")
