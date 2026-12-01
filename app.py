@@ -15,8 +15,10 @@ if st.button("Start Research 🚀"):
                 from crewai import Agent, Task, Crew, LLM
 
                 llm = LLM(
-                    model="gemini/gemini-2.5-flash",
-                    api_key=st.secrets["GEMINI_API_KEY"]
+                   model="gemini/gemini-3.8-flash",
+                   api_key=st.secrets["GEMINI_API_KEY"],
+                   api_base="https://generativelanguage.googleapis.com/v1beta"
+
                 )
 
                 researcher = Agent(
