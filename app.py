@@ -17,7 +17,7 @@ if st.button("Start Research 🚀"):
                 llm = LLM(
                    model="gemini/gemini-2.0-flash",
                    api_key=st.secrets["GEMINI_API_KEY"],
-                   api_base="https://generativelanguage.googleapis.com/v1beta/openai"
+                   api_base="https://generativelanguage.googleapis.com/v1beta/openai/"
 
                 )
 
